@@ -142,6 +142,9 @@ CATALOG.push(
   // with it pulled out), 109 cm high; 90 x 190 mattress up to 15–16 cm deep. Grey painted pine.
   { group: 'Bedroom', label: 'Mid-sleeper with pull-out desk', item: { type: 'mid-sleeper', name: 'Mid-sleeper bed', w: 1980, d: 1050, h: 1090,
     closedD: 1050, openD: 1880, extension: 'closed', deck: 780, mattressH: 150, deskD: 900, color: '#8e9196' } },
+  // Mid-century chest of 8 drawers (2 x 4): black frame and top, oak-veneer fronts, round two-tone knobs,
+  // tapered oak legs. 140 W x 40 D x 65 H cm (leg height estimated at 12 cm).
+  { group: 'Bedroom', label: 'Chest of 8 drawers 140×40×65', item: { type: 'cabinet', name: 'Chest of drawers', w: 1400, d: 400, h: 650, legs: 120, fronts: '1w/1w/1w/1w|1w/1w/1w/1w', handle: 'knob', legsPerSide: 2, legInset: 140, color: '#c58a4f', carcass: '#1d1b1a', legColor: '#b98352' } },
   // IKEA Kallax shelf 2x4: 76.5 W x 39 D x 146.5 H cm, cubes 33.5 x 33.5 cm. White-stained oak effect.
   { group: 'Bedroom', label: 'IKEA Kallax shelf 2×4', item: { type: 'cube-shelf', name: 'Kallax shelf', w: 765, d: 390, h: 1465, cols: 2, rows: 4, cell: 335, color: '#dcc8aa' } },
   // IKEA Trofast stepped storage: 99 W x 44 D x 94 H cm (columns 94 / 68 / 43 high), boxes 42 x 30 x 23 cm.

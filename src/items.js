@@ -221,7 +221,7 @@ function baseUnit(g, it) {
 // Kinds: d door, w drawer, o open, b wire basket, x empty space (e.g. for a fridge),
 // v oven, m compact oven. Rows without a height share the remaining space.
 // Side-by-side sections go between '|', e.g. "1d|1w/1w|1d" = door, two drawers, door.
-// Options: it.legs (height, instead of a plinth), it.handle 'top'/'bottom'/'none',
+// Options: it.legs (height, instead of a plinth), it.handle 'top'/'bottom'/'none'/'knob',
 // it.shaker (framed fronts), it.topFront (worktop overhang at the front, default 20), it.back (back panel colour).
 const PLY = '#dcc39b';
 function cabinet(g, it) {
@@ -230,7 +230,15 @@ function cabinet(g, it) {
   const ply = it.carcass || PLY, front = it.color || '#b5654c';
   const legH = it.legs ?? 0, plinth = legH ? 0 : (it.plinth ?? 0), top = it.topT ?? 0;
   const y0 = legH || plinth, cH = h - y0 - top;
-  const handle = (x, y) => { if (it.handle !== 'none') box(g, 100, 16, 4, x, y, d / 2 + 1, '#4a3a2e'); };
+  const handle = (x, y) => {
+    if (it.handle === 'none') return;
+    if (it.handle === 'knob') {                              // round knob, two-tone like turned wood
+      cyl(g, 22, 22, x, y, d / 2 + 11, 'z', it.knob || '#d9b98a');
+      cyl(g, 14, 4, x, y, d / 2 + 23, 'z', it.knob2 || '#7aa6a0');
+      return;
+    }
+    box(g, 100, 16, 4, x, y, d / 2 + 1, '#4a3a2e');
+  };
   const frontPanel = (cw, rh, xc, yc) => {
     box(g, cw - 4, rh - 4, T, xc, yc, d / 2 - T / 2, front);
     if (it.shaker && cw > 160 && rh > 160) {                 // raised frame around a recessed centre
@@ -240,9 +248,9 @@ function cabinet(g, it) {
   };
   if (plinth > 0) box(g, w - 4, plinth, d - 60, 0, plinth / 2, -30, shade(ply, 0.82));
   if (legH > 0) {
-    const legC = it.legColor || '#1f1d1b', nx = w > 1300 ? 3 : 2;
+    const legC = it.legColor || '#1f1d1b', nx = it.legsPerSide ?? (w > 1300 ? 3 : 2), li = it.legInset ?? 60;
     for (let i = 0; i < nx; i++) for (const sz of [-1, 1]) {
-      const lx = nx === 2 ? (i ? 1 : -1) * (w / 2 - 60) : -w / 2 + 60 + (w - 120) * i / (nx - 1);
+      const lx = nx === 2 ? (i ? 1 : -1) * (w / 2 - li) : -w / 2 + li + (w - 2 * li) * i / (nx - 1);
       box(g, 40, legH, 40, lx, legH / 2, sz * (d / 2 - 60), legC);
     }
   }
@@ -280,7 +288,7 @@ function cabinet(g, it) {
         if (open && i > 0) box(g, T, rh, d - T, xc - cw / 2 - T / 2, yc, T / 2, ply); // divider
         if (r.k === 'd' || r.k === 'w') {
           frontPanel(cw, rh, xc, yc);
-          const hy = r.k === 'w' ? yc + Math.min(rh / 2 - 40, 60) : (it.handle === 'bottom' ? yc - rh / 2 + 70 : yc + rh / 2 - 70);
+          const hy = it.handle === 'knob' ? yc : r.k === 'w' ? yc + Math.min(rh / 2 - 40, 60) : (it.handle === 'bottom' ? yc - rh / 2 + 70 : yc + rh / 2 - 70);
           handle(xc, hy);
         } else if (r.k === 'b') {
           box(g, cw - 40, rh - 50, d - 80, xc, yc - 10, 20, '#4b4f55');
